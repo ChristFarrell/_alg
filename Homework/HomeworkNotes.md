@@ -1395,7 +1395,7 @@ n=  5  MC = 1.666219 +/- 0.000666  exact = 1.666667
 n=100  MC = 33.331593 +/- 0.002980  exact = 33.333333
 ```
 
-# [Homework 12](https://github.com/ChristFarrell/_alg/blob/main/Homework/Homework%2011%20251126/)
+# [Homework 12](https://github.com/ChristFarrell/_alg/blob/main/Homework/Homework%2012%20251126/)
 
 This homework was getting helped by AI Claude for understanding.<br>
 AI Claude: https://claude.ai/share/e91ca98f-1f6c-4f7c-85a1-b8e0136f63f8
@@ -1931,7 +1931,7 @@ EVERY NP machine and input; that general proof is mathematics, not a program.
 Whether SAT can be solved in polynomial time (P = NP) is still open.
 ```
 
-# [Homework 13](https://github.com/ChristFarrell/_alg/blob/main/Homework/Homework%2011%20251126/)
+# [Homework 13](https://github.com/ChristFarrell/_alg/tree/main/Homework/Homework%2013%20021226)
 
 This homework was getting helped by AI OpenCode for understanding.<br> 
 
