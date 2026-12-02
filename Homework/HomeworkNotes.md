@@ -1857,15 +1857,15 @@ The final section examines computational complexity—specifically the boundary 
   ```
   Because finding a satisfying assignment simulates an accepting computation path of any NP machine, a polynomial-time SAT solver would immediately solve every problem in NP ($\text{P} = \text{NP}$).
   
-  As the result, it printed like this:
-  ```
-  07 - Cook, SAT, P vs NP and Reductions (Chapter 6)
+As the result, it printed like this:
+```
+07 - Cook, SAT, P vs NP and Reductions (Chapter 6)
 ==================================================
-  P   : problems a deterministic machine SOLVES in polynomial time.
-  NP  : problems whose answer can be CHECKED in polynomial time
+P   : problems a deterministic machine SOLVES in polynomial time.
+NP  : problems whose answer can be CHECKED in polynomial time
         (equivalently, solved by a nondeterministic machine in poly time).
-  Cook (1971): SAT is NP-complete - every NP problem reduces to SAT.
-  So a fast SAT solver would give a fast solver for ALL of NP (P = NP).
+Cook (1971): SAT is NP-complete - every NP problem reduces to SAT.
+So a fast SAT solver would give a fast solver for ALL of NP (P = NP).
 
 Run:  python 07_cook_sat_np.py
 
@@ -1923,10 +1923,11 @@ Run:  python 07_cook_sat_np.py
   this per doubling; an exponential formula would square its size instead.
 
 What the code shows vs. what it cannot show
--------------------------------------------
+   -------------------------------------------
 Shown by running: the formula grows polynomially with K and L, and it is
 satisfiable exactly when the machine accepts, so a SAT solver "runs" the
 nondeterministic machine.  Cook's theorem is the claim that this works for
 EVERY NP machine and input; that general proof is mathematics, not a program.
 Whether SAT can be solved in polynomial time (P = NP) is still open.
 ```
+
