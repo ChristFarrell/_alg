@@ -1,0 +1,10 @@
+name = "homework13"
+version = "0.1.0"
+defaultTargets = ["Homework13"]
+
+[[require]]
+name = "minilib"
+path = "../../../lean-minilib"
+
+[[lean_lib]]
+name = "Homework13"
