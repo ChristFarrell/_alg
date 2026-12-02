@@ -2001,7 +2001,8 @@ By encoding mathematical statements across logic, algebra, calculus, geometry, a
    | Topic | Explanation |
    | :--- | :--- |
    | **Geometry** | Proves $a^2 + b^2 = c^2$ and the Law of Cosines using 2D point coordinates. |
-   | **Probability** | Proves basic probability rules: $P(\text{not } S) = 1 - P(S)$ and Bayes' theorem.x Numbers** | Proves $i^2 = -1$ and that every quadratic equation has a solution using complex numbers. |
+   | **Probability** | Proves basic probability rules: $P(\text{not } S) = 1 - P(S)$ and Bayes' theorem.
+   |**Numbers** | Proves $i^2 = -1$ and that every quadratic equation has a solution using complex numbers. |
    <br>
 
    Sections 10: Axiom audit<br>
