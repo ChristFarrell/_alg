@@ -1,0 +1,9 @@
+name = "LambdaCalculus"
+defaultTargets = ["lambda"]
+
+[[lean_lib]]
+name = "LambdaCalculus"
+
+[[lean_exe]]
+name = "lambda"
+root = "Main"
