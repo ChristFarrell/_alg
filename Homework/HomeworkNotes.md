@@ -2021,7 +2021,7 @@ By encoding mathematical statements across logic, algebra, calculus, geometry, a
    | `#print axioms Minilib.RealAnalysis.IVT` | `[..., Minilib.Real, Minilib.completeness, ...]` | Because this theorem deals with real-number calculus/graphs, it automatically relies on the foundational rules defining real numbers (`Minilib.Real`). |
    | `#print axioms Minilib.Complex.quadratic_has_root` | `[..., Minilib.Real, Minilib.completeness, ...]` | Complex numbers ($a + bi$) are built from pairs of real numbers, so this also relies on the foundational rules for real numbers. |
 
-# [Homework 14]()
+# [Homework 14](https://github.com/ChristFarrell/_alg/tree/main/Homework/Homework%2014%20091226)
 This homework was getting helped by AI Claude for understanding.<br>
 AI Claude: https://claude.ai/share/5e5bf498-6581-49c4-a28f-cef64de538cb
 
