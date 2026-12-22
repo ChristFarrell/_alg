@@ -1,0 +1,144 @@
+{
+ "follow_seconds": 11.8,
+ "follow": {
+  "frames": 107,
+  "app_speed_used": 0.65,
+  "video_speed": "2 simulated min per second"
+ },
+ "q2": {
+  "wins": {
+   "astar": 3,
+   "bidirectional": 2,
+   "dijkstra": 0
+  },
+  "runs": [
+   {
+    "astar": 308,
+    "bidirectional": 700,
+    "dijkstra": 1086
+   },
+   {
+    "astar": 1440,
+    "bidirectional": 1256,
+    "dijkstra": 1859
+   },
+   {
+    "astar": 972,
+    "bidirectional": 1058,
+    "dijkstra": 1648
+   },
+   {
+    "astar": 1767,
+    "bidirectional": 1723,
+    "dijkstra": 2053
+   },
+   {
+    "astar": 990,
+    "bidirectional": 991,
+    "dijkstra": 1421
+   }
+  ],
+  "costs_always_equal": true
+ },
+ "q3": {
+  "savings_pct": [
+   0.0,
+   9.7,
+   4.0,
+   3.0,
+   0.2,
+   1.6,
+   0.0,
+   21.3,
+   7.6,
+   4.7
+  ],
+  "zero_runs": 2,
+  "max_pct": 21.3
+ },
+ "q4": {
+  "order": 201,
+  "by_rule": {
+   "range": 6,
+   "shift": 20,
+   "vehicle": 19
+  },
+  "core": [
+   "shift",
+   "vehicle"
+  ],
+  "relax": {
+   "range": 0,
+   "shift": 2,
+   "vehicle": 2
+  },
+  "riders": 22,
+  "text": "no feasible rider: On shift + Vehicle fits conflict for all 22 idle riders"
+ },
+ "rain": {
+  "before": {
+   "fac": 1.0354506769825909,
+   "slow": 0,
+   "duty": 50,
+   "wait": 0,
+   "eta": null,
+   "t": 799.0314544402523,
+   "since": 0,
+   "t0": 799.0314544402523
+  },
+  "after": {
+   "fac": 1.398266924564795,
+   "slow": 30.947775628626694,
+   "duty": 50,
+   "wait": 0,
+   "eta": 8.732663793234257,
+   "t": 822.9244725984917,
+   "since": 24
+  },
+  "app_speed_used": 0.64
+ },
+ "shortage": {
+  "before": {
+   "fac": 1.0354506769825902,
+   "slow": 0,
+   "duty": 50,
+   "wait": 0,
+   "eta": 4.973300198474233,
+   "t": 798.6524827308268,
+   "since": 0,
+   "t0": 798.6524827308268
+  },
+  "after": {
+   "fac": 1.035822050290138,
+   "slow": 0,
+   "duty": 30,
+   "wait": 0,
+   "eta": 3.7233765432716646,
+   "t": 818.9951496011051,
+   "since": 20
+  },
+  "app_speed_used": 0.59
+ },
+ "closure": {
+  "before": {
+   "fac": 1.0354429400386835,
+   "slow": 0,
+   "duty": 50,
+   "wait": 0,
+   "eta": 3.208478093185091,
+   "t": 798.9956127973525,
+   "since": 0,
+   "t0": 798.9956127973525
+  },
+  "after": {
+   "fac": 3.194119922630564,
+   "slow": 5.222437137330754,
+   "duty": 50,
+   "wait": 0,
+   "eta": 9.315335114357348,
+   "t": 821.1125738689476,
+   "since": 22
+  },
+  "app_speed_used": 0.65
+ }
+}

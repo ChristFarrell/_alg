@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RideBite Dispatch Lab</title>
+<link rel="stylesheet" href="/static/style.css?v=23">
+</head><body>
+<aside class="side">
+  <div class="brand"><span class="mark">R</span><span class="bt">RIDEBITE</span></div>
+  <div class="ctrl">
+    <div class="sec">New order</div>
+    <div class="grid4"><button class="btn acc sm" id="nf">+ Food</button><button class="btn acc sm" id="nr">+ Ride</button><button class="btn sm" id="burst" title="8 rides at once: compare dispatch policies">Burst ×8</button><button class="btn sm" id="jam" title="Traffic incident near a random node">Traffic jam</button></div>
+    <label class="slider">Demand <input type="range" id="rate" min="0" max="1" step="0.05" value="0.2"><span id="rateV">0.20/min</span></label>
+    <div class="sec">Dispatch rules</div>
+    <div id="rules" class="rules"></div>
+    <div class="sec">Scenarios</div>
+    <div class="grid4"><button class="btn sm" data-sc="rain">Rain</button><button class="btn sm" data-sc="shortage">Shortage</button><button class="btn sm" data-sc="closure">Closure</button><button class="btn sm on" data-sc="reset">Normal</button></div>
+    <div id="scen"></div>
+  </div>
+  <div class="orders2">
+    <nav class="otabs" id="otabs"><button data-ot="act" class="on">Active <span class="count" id="cAct">0</span></button><button data-ot="done">Completed <span class="count" id="cDone">0</span></button></nav>
+    <div id="act" class="olist"></div>
+    <div id="done" class="olist" hidden></div>
+  </div>
+  <div class="sidefoot"><span>Library · Local</span><button class="btn sm" id="theme" title="Toggle theme">◐ Theme</button></div>
+</aside>
+<div class="workspace">
+  <header>
+    <div class="crumb">Library · <b>Dispatch</b><span id="scBadge"></span></div>
+    <div class="ctl">
+      <label>Speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+      <label>Dispatch <select id="policy"><option value="hungarian">Hungarian (batch)</option><option value="nearest">Nearest (greedy)</option></select></label>
+      <label>Router <select id="router"><option value="astar">A*</option><option value="dijkstra">Dijkstra</option><option value="bidirectional">Bidirectional</option></select></label>
+      <button id="pp" class="btn acc topbtn">Pause</button><button id="clear" class="btn brown topbtn" title="Remove all orders (active and completed)">Reset</button><div id="clock">08:00</div>
+    </div>
+  </header>
+  <div class="content">
+    <section class="center">
+      <div class="mapcard">
+        <canvas id="cv" title="drag = rotate · wheel = zoom · double-click = reset"></canvas>
+        <div class="toolbar" id="layers">
+          <button data-l="traffic" class="chip on">Traffic</button><button data-l="routes" class="chip on">Routes</button>
+          <button data-l="search" class="chip on">Search area</button><button data-l="hot" class="chip on">Hotspots</button><button data-l="labels" class="chip on">Labels</button>
+          <span class="sep"></span><button id="vReset" class="chip">3D view</button><button id="vTop" class="chip">Top-down</button>
+        </div>
+        <div class="navbtns"><button id="vIn" title="Zoom in">+</button><button id="vOut" title="Zoom out">−</button><button id="vL" title="Rotate left">⟲</button><button id="vR" title="Rotate right">⟳</button><button id="vF" title="Follow the selected order (heading-up camera)">◎</button><button id="vN" title="Reset view (north up)">N</button></div>
+        <div class="hint">Drag: move · Right-drag / Shift-drag: rotate &amp; tilt · Wheel: zoom · ◎ follow order · Double-click: reset</div>
+        <div class="legend"><i style="background:#10b981"></i>idle <i style="background:#9ca3af"></i>off duty <i style="background:#f97316"></i>to pickup <i style="background:#2563eb"></i>delivering <i style="background:#f59e0b"></i>restaurant <i style="background:#ef4444"></i>customer <span>drag = rotate · wheel = zoom · double-click = reset</span></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+    <section class="panelwrap">
+      <nav class="tabs" id="tabs"><button data-tab="flow" class="on">Order flow</button><button data-tab="theory">Algorithms</button><button data-tab="lab">Lab</button><button data-tab="bench">Benchmark</button><button data-tab="riders">Riders</button></nav>
+      <div id="panel"></div>
+    </section>
+  </div>
+</div>
+<script src="/static/theory.js?v=23"></script>
+<script src="/static/map3d.js?v=23"></script>
+<script src="/static/app.js?v=23"></script>
+</body></html>

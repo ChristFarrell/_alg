@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RideBite Dispatch Dashboard</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--bd:#e5e7eb;--acc:#00aa5b;--road:#cfd4dc;--map:#eef1f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111418;--card:#1a1f26;--tx:#e8eaed;--mut:#9aa3af;--bd:#2a313b;--road:#3a424d;--map:#151a20;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;font-size:18px}.logo b{color:var(--acc)}
+.hr{display:flex;gap:10px;align-items:center}
+#clock{font:700 18px ui-monospace,monospace;background:var(--bg);padding:6px 12px;border-radius:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:7px 12px}
+button.p{background:var(--acc);color:#fff;border:0;font-weight:600}
+main{flex:1;min-height:0;display:grid;grid-template-columns:320px 1fr 320px;gap:12px;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;overflow:auto;min-height:0}
+#mapw{padding:0;overflow:hidden;background:var(--map)}canvas{width:100%;height:100%;display:block}
+.right{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.o{border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:6px;cursor:pointer;font-size:12.5px}.o.sel{border-color:var(--acc)}
+.m{color:var(--mut)}
+.st{margin:0 0 10px;padding:8px;border-radius:10px;background:var(--bg);opacity:.6}.st.on{opacity:1;outline:2px solid var(--acc)}
+.st b{display:block;margin-bottom:3px}pre{margin:6px 0 0;white-space:pre-wrap;font:11.5px ui-monospace,monospace;color:var(--mut)}
+@media(max-width:900px){main{grid-template-columns:1fr;overflow:auto}#mapw{height:60vh}.card{max-height:50vh}}
+</style></head><body>
+<header><div class="logo">Ride<b>Bite</b> Dispatch</div>
+<div class="hr"><button id="pp" class="p">Stop</button><div id="clock">08:00</div></div></header>
+<main>
+<section class="card" id="exp"></section>
+<section class="card" id="mapw"><canvas id="cv"></canvas></section>
+<section class="right">
+<div class="card"><h3>New order</h3>
+<div class="tabs"><button class="p" id="nf">+ Food order</button><button class="p" id="nr">+ Ride order</button><button id="tr">Riders info</button></div>
+<div id="act"></div></div>
+<div class="card"><h3>Completed</h3><div id="done"></div></div>
+</section></main>
+<script>
+// ===== 1. MAP: 14x9 grid graph (229 road segments), random traffic weights =====
+const C=14,R=9,N=C*R,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const adj=Array.from({length:N},()=>[]),W={};let roads=0;
+const key=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+function edge(a,b){const w=pick([1,1,1,1.5,2]);W[key(a,b)]=w;adj[a].push(b);adj[b].push(a);roads++}
+for(let y=0;y<R;y++)for(let x=0;x<C;x++){const n=y*C+x;if(x<C-1)edge(n,n+1);if(y<R-1)edge(n,n+C)}
+const xy=n=>[n%C,n/C|0];
+const shuf=[...Array(N).keys()].sort(()=>Math.random()-.5);
+const restos=shuf.slice(0,50).map((n,i)=>({n,name:'Resto '+(i+1)}));   // 50 restaurants
+// ===== 2. ALGORITHM: Dijkstra over road weights =====
+function dijkstra(src){const d=Array(N).fill(1e9),prev=Array(N).fill(-1),seen=Array(N).fill(false);d[src]=0;
+ for(let i=0;i<N;i++){let u=-1;for(let v=0;v<N;v++)if(!seen[v]&&(u<0||d[v]<d[u]))u=v;if(u<0||d[u]>=1e9)break;seen[u]=true;
+  for(const v of adj[u]){const nd=d[u]+W[key(u,v)];if(nd<d[v]){d[v]=nd;prev[v]=u}}}return{d,prev}}
+const pathTo=(prev,from,to)=>{const p=[];let c=from;while(c!==to&&c>=0){c=prev[c];if(c>=0)p.push(c)}return p}; // from -> src
+const route=(a,b)=>{const{prev}=dijkstra(b);return pathTo(prev,a,b)};
+// ===== 3. RIDERS: 50 scattered, idle riders random-walk near where they are =====
+const riders=Array.from({length:50},(_,i)=>({id:i+1,at:shuf[50+i%(N-50)]??i,p:0,path:[],state:'idle',o:null}));
+// ===== 4. ORDERS =====
+const FS=['Order created','Restaurant cooking (ETA)','T-5 min: nearest rider search','Rider to restaurant','Delivering to customer','Completed'];
+const RS=['Order created','Price estimate','Nearest driver search','Driver to pickup','Trip to destination','Completed'];
+let orders=[],doneL=[],sel=null,mode='food',simT=480,running=true,oid=0;
+const km=d=>d*0.4,price=(d,surge)=>Math.round((8000+km(d)*3500)*surge/500)*500;
+const surgeNow=()=>1+riders.filter(r=>r.state!=='idle').length/riders.length;
+function newFood(){const r=pick(restos),c=pick(shuf);const cook=rnd(8,15);
+ orders.push({id:++oid,type:'food',step:0,rest:r,cust:c,ready:simT+cook,cook,start:simT,rider:null});mode='food';sel=oid;render()}
+function newRide(){const c=pick(shuf);let d=pick(shuf);while(d===c)d=pick(shuf);const{d:dist}=dijkstra(c);
+ orders.push({id:++oid,type:'ride',step:1,cust:c,dest:d,price:price(dist[d],surgeNow()),start:simT,rider:null,dist:dist[d]});mode='ride';sel=oid;render()}
+// nearest idle rider BY ROAD DISTANCE (Dijkstra from pickup node)
+function dispatch(o,node){const{d,prev}=dijkstra(node);let best=null;
+ for(const r of riders)if(r.state==='idle'&&(!best||d[r.at]<d[best.at]))best=r;
+ if(!best)return false;best.state='toPickup';best.o=o;best.p=0;best.path=pathTo(prev,best.at,node);o.rider=best;o.step=3;return true}
+function finish(o){o.step=5;o.rider.state='idle';o.rider.o=null;o.rider.path=[];   // rider stays where it finished (no teleport)
+ doneL.unshift({o,t:Math.round(simT-o.start),price:o.price||price(o.dist||6,1)});orders=orders.filter(x=>x!==o);if(sel===o.id)sel=null;render()}
+function arrive(r){const o=r.o;
+ if(!o){return}
+ if(o.type==='food'){
+  if(r.state==='toPickup'){r.state='waitFood'}
+  else if(r.state==='deliver')finish(o)}
+ else{ if(r.state==='toPickup'){r.state='deliver';o.step=4;r.path=route(r.at,o.dest)} else finish(o)}}
+function tick(dt){ // dt in real seconds; 1 real second = 1 simulated minute
+ simT+=dt;
+ for(const o of orders){
+  if(o.type==='food'){
+   if(o.step===0)o.step=1;
+   if(o.step===1&&o.ready-simT<=5)o.step=2;
+   if(o.step===2)dispatch(o,o.rest.n);
+   if(o.rider&&o.rider.state==='waitFood'&&simT>=o.ready){o.rider.state='deliver';o.step=4;o.rider.path=route(o.rider.at,o.cust)}
+   if(o.rider&&o.rider.state==='waitFood'&&o.step<4)o.step=3;
+  }else if(o.step===1){o.step=2}else if(o.step===2){dispatch(o,o.cust)}}
+ for(const r of riders){
+  if(r.state==='idle'&&!r.path.length)r.path=[pick(adj[r.at])];       // idle roaming to a neighbor node
+  if(!r.path.length){if(r.state!=='idle'&&r.state!=='waitFood'){arrive(r)}continue}
+  const w=W[key(r.at,r.path[0])];r.p+=dt*(r.state==='idle'?0.25:0.9)/w;
+  if(r.p>=1){r.at=r.path.shift();r.p=0}}}
+// ===== 5. DRAWING =====
+const cv=document.getElementById('cv'),g=cv.getContext('2d');let S,OX,OY;
+function layout(){const b=cv.parentElement.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=b.width*dpr;cv.height=b.height*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ S=Math.min((b.width-50)/(C-1),(b.height-50)/(R-1));OX=(b.width-S*(C-1))/2;OY=(b.height-S*(R-1))/2}
+const P=n=>{const[x,y]=xy(n);return[OX+x*S,OY+y*S]};
+const rp=r=>{const a=P(r.at);if(!r.path.length)return a;const b=P(r.path[0]);return[a[0]+(b[0]-a[0])*r.p,a[1]+(b[1]-a[1])*r.p]};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+function draw(){const b=cv.getBoundingClientRect();g.clearRect(0,0,b.width,b.height);
+ g.lineCap='round';for(const k in W){const[a,c]=k.split('-').map(Number),A=P(a),B=P(c);g.strokeStyle=css('--road');g.lineWidth=W[k]>1.4?2:4;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.stroke()}
+ g.fillStyle='#f59e0b';for(const r of restos){const[x,y]=P(r.n);g.fillRect(x-4,y-4,8,8)}
+ for(const o of orders){const r=o.rider;
+  if(r){const pts=[rp(r),...r.path.map(P)];g.strokeStyle=r.state==='deliver'?'#3b82f6':'#ef4444';g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.setLineDash([])}
+  const cp=P(o.cust);g.fillStyle='#ef4444';g.beginPath();g.arc(cp[0],cp[1],7,0,7);g.fill();
+  if(o.dest){const d=P(o.dest);g.fillStyle='#8b5cf6';g.fillRect(d[0]-6,d[1]-6,12,12)}
+  if(o.rest){const q=P(o.rest.n);g.strokeStyle='#f59e0b';g.lineWidth=3;g.strokeRect(q[0]-8,q[1]-8,16,16)}}
+ for(const r of riders){const[x,y]=rp(r);g.fillStyle=r.state==='idle'?'#00aa5b':'#2563eb';g.beginPath();g.arc(x,y,r.state==='idle'?3.5:5,0,7);g.fill()}}
+// ===== 6. SIDE PANELS =====
+const CODE={
+food:[`pick restaurant r (from map), customer node c\nready = now + random(8..15) min`,`ETA shown; wait while ready - now > 5`,`when ready - now <= 5:\n dist = dijkstra(restaurant)\n rider = idle rider with min dist[rider.at]`,`path = follow prev[] from rider to restaurant\nrider waits there until food is ready`,`path = dijkstra(restaurant -> customer)`,`rider becomes idle at customer node\nmove order to Completed`],
+ride:[`customer c and destination d are random nodes`,`km = dist(c,d) * 0.4\nprice = (8000 + km*3500) * surge\nsurge = 1 + busyRiders/allRiders`,`dist = dijkstra(c)\nrider = idle rider with min dist[rider.at]\n(road distance, not straight line)`,`rider follows path to customer`,`path = dijkstra(c -> d)`,`rider stays near destination as idle\nmove order to Completed`]};
+const TXT={food:['Food order: creates a customer point and picks one of 50 restaurants.','The restaurant shows a cooking ETA.','Dispatch starts only at 5 minutes before ready.','The chosen rider drives to the restaurant.','A new shortest path is drawn to the customer.','Order finished.'],
+ride:['Ride order: random customer and destination.','Fare estimated from road distance and demand.','Nearest idle driver by road distance.','Driver drives to pickup.','Customer rides to destination.','Order finished.']};
+function explain(){const e=document.getElementById('exp');
+ if(mode==='roam'){e.innerHTML=`<h3>Rider roaming</h3><div class="st on"><b>Idle riders (50)</b>Each idle rider random-walks to a neighbor road node, so riders stay around their area and never teleport.<pre>if rider.idle and no path:\n  path = [random neighbor of rider.at]</pre></div><div class="st on"><b>Graph and Dijkstra</b>The map is a ${C}x${R} grid graph with ${roads} road segments; some segments cost more (traffic).<pre>dist[src]=0\nrepeat: u = unvisited node with min dist\n  relax all neighbors v:\n   dist[v] = min(dist[v], dist[u]+w(u,v))</pre></div>`;return}
+ const o=orders.find(x=>x.id===sel),cur=o?o.step:-1,T=mode==='food'?FS:RS;
+ e.innerHTML=`<h3>${mode==='food'?'Food order flow':'Ride order flow'}</h3><p class="m">${o?'Following order #'+o.id:'Select an order to follow it live'}</p>`+T.map((t,i)=>`<div class="st ${i===cur?'on':''}"><b>${i+1}. ${t}</b>${TXT[mode][i]}<pre>${CODE[mode][i]}</pre></div>`).join('')}
+const fm=m=>String(m/60|0).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+function render(){const a=document.getElementById('act');
+ a.innerHTML=orders.map(o=>{const T=o.type==='food'?FS:RS;return `<div class="o ${o.id===sel?'sel':''}" onclick="sel=${o.id};mode='${o.type}';render()"><b>#${o.id} ${o.type==='food'?'Food: '+o.rest.name:'Ride'}</b><div class="m">${T[o.step]}${o.type==='food'&&o.step<3?' | ready in '+Math.max(0,Math.ceil(o.ready-simT))+' min':''}${o.price?' | est. Rp '+o.price.toLocaleString():''}${o.rider?' | rider '+o.rider.id:''}</div></div>`}).join('')||'<span class="m">No active orders</span>';
+ document.getElementById('done').innerHTML=doneL.map(d=>`<div class="o"><b>#${d.o.id} ${d.o.type}</b> done<div class="m">${d.t} min | Rp ${d.price.toLocaleString()}</div></div>`).join('')||'<span class="m">Nothing yet</span>';
+ explain()}
+nf.onclick=newFood;nr.onclick=newRide;tr.onclick=()=>{mode='roam';sel=null;render()};
+pp.onclick=()=>{running=!running;pp.textContent=running?'Stop':'Play'};
+addEventListener('resize',layout);layout();newFood();newRide();
+let last=performance.now(),acc=0;
+(function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(running){tick(dt);acc+=dt;if(acc>.4){acc=0;render()}}
+ document.getElementById('clock').textContent=fm(simT);draw();requestAnimationFrame(loop)})(last);
+</script></body></html>
