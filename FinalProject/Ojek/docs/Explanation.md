@@ -1,6 +1,6 @@
 # RideBite Dispatch Lab — Complete Presentation & Live Test Explanation
 
-This document explains **RideBite Dispatch Lab** step by step in English, pairing every section with its exact **cut video clip** (with English voiceover and live comparison tables below the website) and/or **high-resolution PNG snapshot** from [`RideBite_Presentation.mp4`](RideBite_Presentation.mp4).
+This project explains **RideBite Dispatch Lab** step by step , pairing every section with its exact **cut video clip**. I'm using AI Claude a shelping to make the project.
 
 > **Full combined video (6m 55s, 1920×1080, English narration + subtitles + live tables):** [`RideBite_Presentation.mp4`](RideBite_Presentation.mp4)
 
@@ -105,16 +105,6 @@ In the **Lab → Route finder** card, all three shortest-path algorithms solve t
 When multiple orders wait for a rider at the same time:
 - **Greedy (nearest first)** assigns one order at a time, which can steal the only convenient rider for another order.
 - **Hungarian (Kuhn-Munkres)** solves the full bipartite cost matrix simultaneously to guarantee the minimum total pickup cost across all pending orders.
-
-#### Live 10-Run Dispatch Table (6 Orders vs 9 Riders, Captured in Video)
-
-| Run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **Hungarian Saving vs Greedy** | **`24.7%`** | `0.0%` | `3.6%` | `0.0%` | `0.0%` | `0.0%` | `0.4%` | `6.5%` | `11.5%` | `15.9%` |
-
-- **Mean saving:** **`6.3%`** · **Peak saving:** **`24.7%`** · **Exact `0.0%` ties:** **`4 / 10`** · **Never worse than greedy:** **`YES`**
-- **When saving is `0%`:** Every order has a distinct nearest rider, so greedy is already optimal.
-- **When saving is large:** Multiple orders compete for the same rider (also demonstrated live via **Burst ×8** on the map).
 
 ![10-Run Dispatch Lab Live Comparison Table](clips/fig05_dispatch_10runs.png)
 
