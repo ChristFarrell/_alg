@@ -8,16 +8,16 @@ This document explains **RideBite Dispatch Lab** step by step in English, pairin
 
 | Part | Topic | Media Included | Cut Clip Duration |
 |---|---|---|---|
-| **1** | Introduction & Algorithms from `HomeworkNotes.md` | PNG slides + Video | [`part01_intro_homework.mp4`](clips/part01_intro_homework.mp4) (43.1s) |
-| **2** | Live Dashboard Tour & 6-Step Order Flow | PNG + Video | [`part02_tour_order_flow.mp4`](clips/part02_tour_order_flow.mp4) (33.7s) |
-| **3** | City Map as a Weighted Road Graph | Video | [`part03_road_graph.mp4`](clips/part03_road_graph.mp4) (25.5s) |
-| **4** | Route Finder Lab — 5 Live Runs (A\* vs Dijkstra vs Bidirectional) | PNG + Video | [`part04_route_finder_5runs.mp4`](clips/part04_route_finder_5runs.mp4) (71.2s) |
-| **5** | Dispatch Lab — 10 Live Runs (Greedy vs Hungarian) + Burst ×8 | PNG + Video | [`part05_dispatch_10runs.mp4`](clips/part05_dispatch_10runs.mp4) (48.4s) |
-| **6** | Hard Constraints & Blocked Order UNSAT-Core Diagnosis | PNG + Video | [`part06_blocked_unsat_core.mp4`](clips/part06_blocked_unsat_core.mp4) (23.2s) |
-| **7** | K-Means Elbow (`k=1..6`), Multi-Stop TSP & Monte Carlo ETA | PNGs + Video | [`part07_kmeans_tsp_mc.mp4`](clips/part07_kmeans_tsp_mc.mp4) (46.9s) |
-| **8** | Live Stress-Test Scenarios (Rain, Shortage, Road Closure) | Video + PNG | [`part08_scenarios.mp4`](clips/part08_scenarios.mp4) (35.9s) |
-| **9** | Live Benchmarks, Real Python Source Code & Fleet Inspector | PNG + Video | [`part09_benchmarks_code.mp4`](clips/part09_benchmarks_code.mp4) (57.2s) |
-| **10** | Live Results Summary, Honest Limitations & Conclusions | PNG + Video | [`part10_summary_conclusion.mp4`](clips/part10_summary_conclusion.mp4) (29.8s) |
+| **1** | Introduction & Algorithms from `HomeworkNotes.md` | PNG slides + Video | [`part01_intro_homework.mp4`](clips/part01_intro_homework.mp4) |
+| **2** | Live Dashboard Tour & 6-Step Order Flow | PNG + Video | [`part02_tour_order_flow.mp4`](clips/part02_tour_order_flow.mp4) |
+| **3** | City Map as a Weighted Road Graph | Video | [`part03_road_graph.mp4`](clips/part03_road_graph.mp4) |
+| **4** | Route Finder Lab — 5 Live Runs (A\* vs Dijkstra vs Bidirectional) | PNG + Video | [`part04_route_finder_5runs.mp4`](clips/part04_route_finder_5runs.mp4) |
+| **5** | Dispatch Lab — 10 Live Runs (Greedy vs Hungarian) + Burst ×8 | PNG + Video | [`part05_dispatch_10runs.mp4`](clips/part05_dispatch_10runs.mp4) |
+| **6** | Hard Constraints & Blocked Order UNSAT-Core Diagnosis | PNG + Video | [`part06_blocked_unsat_core.mp4`](clips/part06_blocked_unsat_core.mp4) |
+| **7** | K-Means Elbow (`k=1..6`), Multi-Stop TSP & Monte Carlo ETA | PNGs + Video | [`part07_kmeans_tsp_mc.mp4`](clips/part07_kmeans_tsp_mc.mp4) |
+| **8** | Live Stress-Test Scenarios (Rain, Shortage, Road Closure) | Video + PNG | [`part08_scenarios.mp4`](clips/part08_scenarios.mp4) |
+| **9** | Live Benchmarks, Real Python Source Code & Fleet Inspector | PNG + Video | [`part09_benchmarks_code.mp4`](clips/part09_benchmarks_code.mp4) |
+| **10** | Live Results Summary, Honest Limitations & Conclusions | PNG + Video | [`part10_summary_conclusion.mp4`](clips/part10_summary_conclusion.mp4) |
 
 ### 1. Introduction & Algorithms from `HomeworkNotes.md`
 
